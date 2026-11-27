@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <title>Khởi Động Giáng Sinh</title>
+  <link rel="stylesheet" href="style.css?v=30">
+</head>
+<body>
+
+  <!-- Native Background Music Audio Element for Autoplay Support -->
+  <audio id="bgmAudio" src="assets/bgm.mp3" loop preload="auto" autoplay></audio>
+
+  <div class="game-container" id="gameContainer">
+    <!-- Romantic Snowfall Canvas -->
+    <canvas id="snowCanvas"></canvas>
+    <!-- Confetti Explosion Canvas for Victory -->
+    <canvas id="confettiCanvas"></canvas>
+
+    <!-- Top Right Settings Gear Button -->
+    <div class="top-controls">
+      <button id="settingsBtn" class="settings-toggle-btn" onclick="toggleSettingsModal()" title="Cài đặt trò chơi">
+        <svg viewBox="0 0 24 24">
+          <path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Central Play Area: Boxes Evenly Distributed Across the Sky -->
+    <main class="play-area">
+      <div class="boxes-container" id="boxesContainer">
+        <!-- Rendered dynamically by game.js using custom uploaded gift box models -->
+      </div>
+    </main>
+
+    <!-- Santa Claus & Reindeer Sleigh on the Village Snow Street -->
+    <div class="santa-sleigh-wrapper">
+      <img src="assets/santa_sleigh.png?v=3" class="santa-sleigh-img" alt="Ông già Noel và Tuần lộc">
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS POPUP MODAL ================= -->
+  <div class="modal-overlay" id="settingsModal">
+    <div class="modal-card settings-card">
+      <div class="settings-header">
+        <h3 class="settings-title">⚙️ Cài Đặt Trò Chơi</h3>
+        <button class="close-btn" onclick="toggleSettingsModal()">✕</button>
+      </div>
+      <div class="settings-options-list">
+        <button class="setting-item-btn" onclick="toggleMusic()">
+          <span>🎵 Nhạc nền Giáng sinh</span>
+          <span id="musicStatus" class="setting-status status-on">Đang bật</span>
+        </button>
+
+        <label class="setting-item-btn">
+          <span>📁 Tải nhạc MP3 từ máy tính</span>
+          <span id="customMusicName" class="setting-status">Chọn file</span>
+          <input type="file" id="customMusicInput" accept="audio/*" onchange="loadCustomMusicFile(event)">
+        </label>
+
+        <button class="setting-item-btn" onclick="toggleMute()">
+          <span>🔊 Âm thanh hiệu ứng</span>
+          <span id="sfxStatus" class="setting-status status-on">Đang bật</span>
+        </button>
+
+        <button class="setting-item-btn" onclick="toggleFullScreen()">
+          <span>⛶ Toàn màn hình</span>
+          <span class="setting-status">Bấm để chuyển</span>
+        </button>
+
+        <button class="setting-item-btn" onclick="toggleInstructionModal()">
+          <span>❓ Thể lệ & Cách chơi</span>
+          <span class="setting-status">Xem chi tiết</span>
+        </button>
+
+        <button class="setting-item-btn" onclick="resetGame()">
+          <span>🔄 Chơi lại từ đầu</span>
+          <span class="setting-status status-reset">Làm mới</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= POWER MODAL POPUP ================= -->
+  <div class="modal-overlay" id="powerModal">
+    <div class="modal-card" id="powerModalContent">
+      <!-- Populated dynamically by game.js -->
+    </div>
+  </div>
+
+  <!-- ================= QUESTION MODAL POPUP ================= -->
+  <div class="modal-overlay" id="questionModal">
+    <div class="modal-card" id="questionModalContent">
+      <!-- Populated dynamically by game.js -->
+    </div>
+  </div>
+
+  <!-- ================= INSTRUCTION MODAL POPUP ================= -->
+  <div class="modal-overlay" id="instructionModal">
+    <div class="modal-card instruction-card">
+      <div class="modal-badge-tag">HƯỚNG DẪN HOẠT ĐỘNG</div>
+      <h2 class="instruction-title">THỂ LỆ KHỞI ĐỘNG HỘP QUÀ GIÁNG SINH 🎄</h2>
+      <ul class="instruction-list">
+        <li><strong>Chọn hộp quà theo số (1 đến 10):</strong> 10 hộp quà được đánh số bắt mắt, rải rác đều trên màn hình, học sinh thoải mái chọn số hộp quà mình yêu thích.</li>
+        <li><strong>Bí mật bên trong:</strong> Gồm <strong>hộp câu hỏi</strong> khởi động và <strong>hộp nhận thưởng may mắn</strong> trực tiếp từ giáo viên.</li>
+        <li><strong>Khi bốc trúng Hộp Nhận Thưởng:</strong> Học sinh được nhận ngay một phần quà bất kỳ từ giáo viên mà không cần trả lời câu hỏi!</li>
+        <li><strong>Biến mất sau khi mở:</strong> Hộp quà sau khi bốc sẽ <strong>ngay lập tức biến mất</strong>, các hộp quà còn lại <strong>giữ nguyên vị trí</strong> cho đến cuối trò chơi.</li>
+        <li><strong>Mục tiêu:</strong> Khởi động hào hứng và giải mã thành công tất cả các câu hỏi để tự tin bước vào bài học mới! ⭐</li>
+      </ul>
+      <button class="action-btn close-instruction-btn" onclick="toggleInstructionModal()">
+        Đã hiểu, quay lại trò chơi! 🚀
+      </button>
+    </div>
+  </div>
+
+  <!-- ================= GRAND VICTORY CELEBRATION MODAL ================= -->
+  <div class="modal-overlay" id="victoryModal">
+    <div class="modal-card victory-card">
+      <div class="victory-character-wrapper">
+        <img src="assets/cute_victory_icon.png?v=2" alt="Cute Celebration Icon" class="victory-character-img" />
+      </div>
+      <p class="victory-text">
+        Các em bốc hết quà rồi, chúng ta học tiếp thôi nào :))) 📖✍️
+      </p>
+      <button class="action-btn victory-replay-btn" onclick="replayGame()">
+        🔄 Chơi lại lượt mới
+      </button>
+    </div>
+  </div>
+
+  <!-- Dynamic Anti-Cache Script Loader for Edge / Chromium -->
+  <script>
+    (function() {
+      const ts = Date.now();
+      const sAudio = document.createElement('script');
+      sAudio.src = 'audio.js?t=' + ts;
+      sAudio.async = false;
+      document.body.appendChild(sAudio);
+
+      const sGame = document.createElement('script');
+      sGame.src = 'game.js?t=' + ts;
+      sGame.async = false;
+      document.body.appendChild(sGame);
+    })();
+  </script>
+
+  <!-- Romantic Snowfall Simulation -->
+  <script>
+    // ================= REALISTIC & ROMANTIC SNOWFALL SIMULATION =================
+    const snowCanvas = document.getElementById('snowCanvas');
+    const snowCtx = snowCanvas.getContext('2d');
+    let snowflakes = [];
+    const STAR_COLORS = ['#2e7d32', '#d4af37', '#c0392b', '#f1c40f', '#388e3c'];
+
+    function resizeSnowCanvas() {
+      snowCanvas.width = window.innerWidth;
+      snowCanvas.height = window.innerHeight;
+      initSnowflakes();
+    }
+
+    function initSnowflakes() {
+      snowflakes = [];
+      const count = Math.min(130, Math.floor(window.innerWidth / 12));
+      for (let i = 0; i < count; i++) {
+        const isStar = Math.random() < 0.28;
+        const radius = isStar 
+          ? Math.random() * 3.5 + 2.2 
+          : (Math.random() < 0.7 ? Math.random() * 2.2 + 1.2 : Math.random() * 4.0 + 3.0);
+        
+        snowflakes.push({
+          x: Math.random() * snowCanvas.width,
+          y: Math.random() * snowCanvas.height,
+          r: radius,
+          type: isStar ? 'star' : 'snow',
+          color: isStar ? STAR_COLORS[Math.floor(Math.random() * STAR_COLORS.length)] : '#ffffff',
+          vy: Math.random() * 1.3 + (radius > 3.0 ? 1.2 : 0.6),
+          wind: (Math.random() - 0.45) * 0.4,
+          swayAngle: Math.random() * Math.PI * 2,
+          swaySpeed: Math.random() * 0.02 + 0.01,
+          swayRadius: Math.random() * 0.8 + 0.4,
+          opacity: isStar ? Math.random() * 0.4 + 0.5 : Math.random() * 0.4 + 0.45
+        });
+      }
+    }
+
+    function drawSnow() {
+      snowCtx.clearRect(0, 0, snowCanvas.width, snowCanvas.height);
+
+      for (let i = 0; i < snowflakes.length; i++) {
+        const p = snowflakes[i];
+        p.swayAngle += p.swaySpeed;
+        p.x += Math.sin(p.swayAngle) * p.swayRadius + p.wind;
+        p.y += p.vy;
+
+        snowCtx.save();
+        snowCtx.translate(p.x, p.y);
+        snowCtx.globalAlpha = p.opacity;
+
+        if (p.type === 'star') {
+          // Draw 4-pointed star matching wallpaper
+          const s = p.r * 1.5;
+          snowCtx.fillStyle = p.color;
+          snowCtx.beginPath();
+          snowCtx.moveTo(0, -s);
+          snowCtx.quadraticCurveTo(0, 0, s, 0);
+          snowCtx.quadraticCurveTo(0, 0, 0, s);
+          snowCtx.quadraticCurveTo(0, 0, -s, 0);
+          snowCtx.quadraticCurveTo(0, 0, 0, -s);
+          snowCtx.fill();
+        } else {
+          snowCtx.beginPath();
+          snowCtx.arc(0, 0, p.r, 0, Math.PI * 2);
+          if (p.r > 3.0) {
+            const grad = snowCtx.createRadialGradient(0, 0, 0, 0, 0, p.r);
+            grad.addColorStop(0, 'rgba(255, 255, 255, 1)');
+            grad.addColorStop(0.7, 'rgba(255, 255, 255, 0.7)');
+            grad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+            snowCtx.fillStyle = grad;
+          } else {
+            snowCtx.fillStyle = '#ffffff';
+          }
+          snowCtx.fill();
+        }
+        snowCtx.restore();
+
+        // Wrap around borders
+        if (p.y > snowCanvas.height + 10) {
+          p.y = -10;
+          p.x = Math.random() * snowCanvas.width;
+        }
+        if (p.x > snowCanvas.width + 10) {
+          p.x = -10;
+        } else if (p.x < -10) {
+          p.x = snowCanvas.width + 10;
+        }
+      }
+
+      requestAnimationFrame(drawSnow);
+    }
+
+    window.addEventListener('resize', resizeSnowCanvas);
+    resizeSnowCanvas();
+    drawSnow();
+
+    // ================= CONFETTI CANNON FOR VICTORY =================
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiRunning = false;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    class ConfettiCannon {
+      constructor() {
+        this.colors = ['#ffd700', '#f1c40f', '#e74c3c', '#2ecc71', '#3498db', '#9b59b6', '#ffffff'];
+      }
+
+      start() {
+        confettiRunning = true;
+        confettiParticles = [];
+        for (let i = 0; i < 180; i++) {
+          confettiParticles.push({
+            x: window.innerWidth * 0.5,
+            y: window.innerHeight * 0.55,
+            w: Math.random() * 12 + 6,
+            h: Math.random() * 8 + 4,
+            vx: (Math.random() - 0.5) * 24,
+            vy: (Math.random() - 0.7) * 22,
+            rotation: Math.random() * 360,
+            rotSpeed: (Math.random() - 0.5) * 14,
+            color: this.colors[Math.floor(Math.random() * this.colors.length)],
+            gravity: 0.35,
+            drag: 0.97
+          });
+        }
+        this.render();
+      }
+
+      stop() {
+        confettiRunning = false;
+        confettiParticles = [];
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+
+      render() {
+        if (!confettiRunning && confettiParticles.length === 0) return;
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+        confettiParticles.forEach((p, idx) => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.vx *= p.drag;
+          p.vy *= p.drag;
+          p.rotation += p.rotSpeed;
+
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate((p.rotation * Math.PI) / 180);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          confettiCtx.restore();
+
+          if (p.y > confettiCanvas.height + 20) {
+            confettiParticles.splice(idx, 1);
+          }
+        });
+
+        if (confettiParticles.length > 0) {
+          requestAnimationFrame(() => this.render());
+        }
+      }
+    }
+
+    window.confettiCannon = new ConfettiCannon();
+
+    // ================= SETTINGS MODAL & AUDIO TOGGLE =================
+    function toggleSettingsModal() {
+      const modal = document.getElementById('settingsModal');
+      modal.classList.toggle('active');
+    }
+
+    function toggleMusic() {
+      const isPlaying = window.soundSystem.toggleBGM();
+      const status = document.getElementById('musicStatus');
+      if (isPlaying) {
+        status.innerText = 'Đang bật';
+        status.className = 'setting-status status-on';
+      } else {
+        status.innerText = 'Đang tắt';
+        status.className = 'setting-status status-off';
+      }
+    }
+
+    function loadCustomMusicFile(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const loaded = window.soundSystem.loadCustomAudioFile(file);
+      if (loaded) {
+        const nameLabel = document.getElementById('customMusicName');
+        if (nameLabel) {
+          nameLabel.innerText = file.name.length > 15 ? file.name.substring(0, 12) + '...' : file.name;
+          nameLabel.className = 'setting-status status-on';
+        }
+        if (!window.soundSystem.bgmPlaying) {
+          window.soundSystem.startBGM();
+        }
+        const status = document.getElementById('musicStatus');
+        if (status) {
+          status.innerText = 'Đang bật';
+          status.className = 'setting-status status-on';
+        }
+      }
+    }
+
+    function toggleMute() {
+      const isMuted = window.soundSystem.toggleMute();
+      const status = document.getElementById('sfxStatus');
+      if (isMuted) {
+        status.innerText = 'Đang tắt';
+        status.className = 'setting-status status-off';
+      } else {
+        status.innerText = 'Đang bật';
+        status.className = 'setting-status status-on';
+      }
+    }
+
+    function toggleInstructionModal() {
+      const modal = document.getElementById('instructionModal');
+      const settingsModal = document.getElementById('settingsModal');
+      if (settingsModal.classList.contains('active')) {
+        settingsModal.classList.remove('active');
+      }
+      modal.classList.toggle('active');
+    }
+
+    function toggleFullScreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(err => {
+          console.warn("Fullscreen request error:", err);
+        });
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    function resetGame() {
+      const settingsModal = document.getElementById('settingsModal');
+      if (settingsModal && settingsModal.classList.contains('active')) {
+        settingsModal.classList.remove('active');
+      }
+      if (confirm("Thầy/cô có muốn làm mới lại 10 hộp quà không?")) {
+        if (window.game && typeof window.game.resetGame === 'function') {
+          window.game.resetGame();
+        }
+      }
+    }
+
+    function replayGame() {
+      const victoryModal = document.getElementById('victoryModal');
+      if (victoryModal) {
+        victoryModal.classList.remove('active');
+        victoryModal.style.removeProperty('display');
+        victoryModal.style.removeProperty('opacity');
+        victoryModal.style.removeProperty('pointer-events');
+        victoryModal.style.removeProperty('visibility');
+        victoryModal.style.removeProperty('z-index');
+      }
+      if (window.game && typeof window.game.resetGame === 'function') {
+        window.game.resetGame();
+      }
+    }
+
+    // Global gesture listener to immediately start music if browser paused it on load
+    const ensureBgmPlaying = () => {
+      if (window.soundSystem && window.soundSystem.bgmPlaying && !window.soundSystem.isMuted) {
+        const audio = document.getElementById('bgmAudio') || window.soundSystem.bgmAudio;
+        if (audio && audio.paused) {
+          audio.play().then(() => {
+            window.soundSystem.updateStatusUI(true);
+          }).catch(() => {});
+        }
+      }
+    };
+    ['pointerdown', 'mousedown', 'click', 'keydown', 'touchstart'].forEach(evt => {
+      window.addEventListener(evt, ensureBgmPlaying, { capture: true });
+    });
+  </script>
+</body>
+</html>

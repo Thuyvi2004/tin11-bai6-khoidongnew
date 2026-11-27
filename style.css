@@ -1,0 +1,737 @@
+/* ===================================================
+   CHRISTMAS WARM-UP GAME - MODERN STYLESHEET
+   Font: Nunito (Global standard for educational games)
+   Background: Custom Christmas Scene with White Center
+   Particles: Gold & Silver Glitter & Confetti Sparkles
+   =================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap');
+
+:root {
+  --primary-red: #d32f2f;
+  --dark-red: #b71c1c;
+  --gold-accent: #f1c40f;
+  --bright-gold: #ffd700;
+  --forest-green: #27ae60;
+  --font-game: 'Nunito', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+body {
+  font-family: var(--font-game);
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  position: relative;
+  background-color: #f7f9fa;
+}
+
+/* ================= FULLSCREEN GAME CONTAINER ================= */
+.game-container {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-image: url('assets/new_background.jpg?v=8');
+  background-size: cover;
+  background-position: right center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Canvas for Romantic Snowfall / Confetti */
+#snowCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
+}
+
+#confettiCanvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ================= SETTINGS GEAR BUTTON (TOP RIGHT) ================= */
+.top-controls {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  z-index: 50;
+}
+
+.settings-toggle-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid #e0c068;
+  color: #b71c1c;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15), 0 0 10px rgba(255, 215, 0, 0.35);
+  transition: all 0.25s ease;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.settings-toggle-btn:hover {
+  transform: rotate(45deg) scale(1.1);
+  background: #ffffff;
+  border-color: #ffd700;
+  box-shadow: 0 6px 20px rgba(212, 175, 55, 0.45);
+}
+
+.settings-toggle-btn svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
+/* ================= PLAY AREA (SCATTERED GIFT BOXES) ================= */
+.play-area {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* ================= SANTA CLAUS & REINDEER SLEIGH (TOP LEFT) ================= */
+.santa-sleigh-wrapper {
+  position: absolute;
+  top: 15px;
+  left: 20px;
+  z-index: 15;
+  pointer-events: none;
+  width: min(320px, 28vw);
+  max-height: 180px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: santaFlyTopLeft 4s ease-in-out infinite;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes santaFlyTopLeft {
+  0%, 100% {
+    transform: translateY(0) rotate(-1deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1.2deg);
+  }
+}
+
+.santa-sleigh-img {
+  width: 100%;
+  height: auto;
+  max-height: 175px;
+  object-fit: contain;
+}
+
+/* Container for absolute scattered gift boxes across full screen */
+.boxes-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* Scattered Gift Box Item */
+.gift-box-item {
+  position: absolute;
+  width: clamp(90px, 7.5vw, 120px);
+  height: clamp(90px, 7.5vw, 120px);
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 30;
+  transition: transform 0.35s ease, opacity 0.4s ease;
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) translateY(-10px);
+  }
+}
+
+.gift-box-item:hover {
+  transform: translate(-50%, -50%) scale(1.18) !important;
+  z-index: 50;
+}
+
+.gift-box-item.shuffling {
+  animation: shuffleGlide 0.8s ease-in-out !important;
+}
+
+@keyframes shuffleGlide {
+  0% { transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  50% { transform: translate(-50%, -50%) scale(0.72) rotate(14deg); opacity: 0.7; }
+  100% { transform: translate(-50%, -50%) scale(1) rotate(0deg); opacity: 1; }
+}
+
+.gift-box-item.vanished {
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transform: translate(-50%, -50%) scale(0.1) rotate(-35deg) !important;
+  transition: opacity 0.5s ease, transform 0.5s ease !important;
+}
+
+/* Number Badge on Each Gift Box */
+.box-number-badge {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #c0392b 0%, #e74c3c 60%, #ff7675 100%);
+  border: 2.5px solid #ffeaa7;
+  color: #ffffff;
+  font-family: var(--font-game);
+  font-size: 20px;
+  font-weight: 900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.28), 0 0 10px rgba(255, 215, 0, 0.7);
+  z-index: 10;
+  pointer-events: none;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gift-box-item:hover .box-number-badge {
+  transform: scale(1.15) rotate(-6deg);
+  border-color: #ffd700;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), 0 0 14px rgba(255, 215, 0, 0.9);
+}
+
+.box-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.22));
+  transition: transform 0.3s ease, filter 0.3s ease;
+  pointer-events: none;
+}
+
+.gift-box-item:hover .box-image {
+  filter: drop-shadow(0 16px 26px rgba(212, 175, 55, 0.65));
+}
+
+.gift-box-item:hover .box-sparkles {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+.box-sparkles {
+  position: absolute;
+  top: -8px;
+  left: -5px;
+  font-size: 24px;
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+}
+
+/* ================= MODALS & DIALOGS ================= */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(10, 20, 35, 0.75);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card {
+  font-family: var(--font-game);
+  background: #ffffff;
+  border-radius: 26px;
+  width: 90%;
+  max-width: 820px;
+  padding: 36px 42px;
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.35), 0 0 30px rgba(255, 215, 0, 0.3);
+  border: 4px solid #f1c40f;
+  position: relative;
+  text-align: center;
+  transform: scale(0.85) translateY(30px);
+  transition: transform 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.modal-overlay.active .modal-card {
+  transform: scale(1) translateY(0);
+}
+
+/* Power Modal */
+.power-big-icon {
+  font-size: 72px;
+  margin-bottom: 12px;
+  animation: bouncePowerIcon 1.5s ease infinite alternate;
+}
+
+@keyframes bouncePowerIcon {
+  0% { transform: scale(1) rotate(0deg); }
+  100% { transform: scale(1.15) rotate(6deg); }
+}
+
+.power-title {
+  font-size: 32px;
+  font-weight: 900;
+  color: #d32f2f;
+  margin-bottom: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.power-desc-box {
+  background: #fffbf0;
+  border: 2.5px dashed #f5b041;
+  border-radius: 16px;
+  padding: 18px 24px;
+  margin-bottom: 20px;
+}
+
+.power-description {
+  font-size: 26px;
+  font-weight: 800;
+  color: #c0392b;
+  line-height: 1.45;
+}
+
+.power-instruction-banner {
+  background: #eafaf1;
+  color: #1e8449;
+  font-size: 17px;
+  font-weight: 800;
+  padding: 12px 22px;
+  border-radius: 20px;
+  margin-bottom: 24px;
+  border: 1.5px solid #abebc6;
+}
+
+/* Question Modal */
+.question-power-active-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #fff9c4;
+  border: 2px solid #fbc02d;
+  padding: 10px 20px;
+  border-radius: 14px;
+  margin-bottom: 18px;
+  color: #b71c1c;
+  font-size: 16px;
+  text-align: left;
+}
+
+.active-power-icon {
+  font-size: 30px;
+}
+
+.power-sub {
+  font-size: 13.5px;
+  color: #424242;
+  font-weight: 600;
+}
+
+.question-body {
+  background: #fdfefe;
+  border: 2px solid #e0e0e0;
+  border-radius: 18px;
+  padding: 24px 28px;
+  margin-bottom: 20px;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.04);
+}
+
+.question-text {
+  font-size: 26px;
+  font-weight: 800;
+  color: #1a252f;
+  line-height: 1.55;
+  text-align: left;
+}
+
+/* Teacher Hint Toggle */
+.teacher-hint-container {
+  margin-bottom: 22px;
+}
+
+.hint-toggle-btn {
+  font-family: var(--font-game);
+  background: none;
+  border: none;
+  color: #7f8c8d;
+  font-size: 14.5px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 6px 12px;
+  border-radius: 8px;
+  transition: color 0.2s;
+}
+
+.hint-toggle-btn:hover {
+  color: #2980b9;
+  text-decoration: underline;
+}
+
+.hint-content {
+  background: #f0f3f4;
+  color: #2c3e50;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-size: 16px;
+  line-height: 1.5;
+  text-align: left;
+  margin-top: 8px;
+  border-left: 4px solid #3498db;
+  display: none;
+}
+
+.hint-content.active {
+  display: block;
+}
+
+/* Action Buttons */
+.action-btn {
+  font-family: var(--font-game);
+  border: none;
+  padding: 13px 38px;
+  font-size: 18px;
+  font-weight: 800;
+  border-radius: 30px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+.action-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.power-continue-btn {
+  background: linear-gradient(135deg, #e67e22, #d35400);
+  color: #ffffff;
+  border: 2px solid #ffd54f;
+}
+
+.power-continue-btn:hover {
+  background: linear-gradient(135deg, #f39c12, #e67e22);
+}
+
+.complete-question-btn {
+  background: linear-gradient(135deg, #27ae60, #229954);
+  color: #ffffff;
+  border: 2px solid #abebc6;
+}
+
+.complete-question-btn:hover {
+  background: linear-gradient(135deg, #2ecc71, #27ae60);
+}
+
+/* ================= SETTINGS POPUP MODAL ================= */
+.settings-card {
+  max-width: 480px;
+  padding: 28px 32px;
+  border-color: #ffd700;
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 12px;
+}
+
+.settings-title {
+  font-size: 24px;
+  font-weight: 900;
+  color: #2c3e50;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 22px;
+  color: #95a5a6;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.close-btn:hover {
+  color: #e74c3c;
+}
+
+.settings-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Hidden audio and file input elements */
+#bgmAudio,
+#customMusicInput {
+  display: none;
+}
+
+.setting-item-btn {
+  font-family: var(--font-game);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: #f8f9fa;
+  border: 1.5px solid #e9ecef;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: 700;
+  color: #34495e;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.setting-item-btn:hover {
+  background: #fff9e6;
+  border-color: #ffd700;
+  transform: translateX(4px);
+}
+
+.setting-status {
+  padding: 3px 10px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 800;
+}
+
+.status-on {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.status-off {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.status-reset {
+  color: #d32f2f;
+}
+
+/* Victory Celebration Modal */
+#victoryModal {
+  z-index: 999999 !important;
+}
+
+#victoryModal.active {
+  display: flex !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  visibility: visible !important;
+}
+
+#victoryModal.active .victory-card {
+  transform: scale(1) translateY(0) !important;
+  display: block !important;
+  visibility: visible !important;
+}
+
+.victory-card {
+  max-width: 580px;
+  padding: 32px 38px;
+  border: 4px solid #f1c40f !important;
+  background: linear-gradient(180deg, #ffffff 0%, #fffde7 100%) !important;
+  box-shadow: 0 24px 65px rgba(0, 0, 0, 0.35), 0 0 35px rgba(255, 215, 0, 0.35) !important;
+  border-radius: 28px !important;
+}
+
+/* Cute Sticker Icon with Animation */
+.victory-character-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.victory-character-wrapper::before,
+.victory-character-wrapper::after {
+  content: "✨";
+  position: absolute;
+  font-size: 26px;
+  animation: sparkleTwinkle 1.6s ease-in-out infinite alternate;
+}
+
+.victory-character-wrapper::before {
+  top: 15px;
+  left: 24%;
+  animation-delay: 0.1s;
+}
+
+.victory-character-wrapper::after {
+  bottom: 25px;
+  right: 24%;
+  animation-delay: 0.8s;
+}
+
+.victory-character-img {
+  width: 185px;
+  height: auto;
+  max-height: 210px;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 22px rgba(0, 0, 0, 0.16));
+  animation: cuteCharacterDance 2.2s ease-in-out infinite alternate;
+  transform-origin: bottom center;
+}
+
+@keyframes cuteCharacterDance {
+  0% {
+    transform: translateY(0) rotate(-3.5deg) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) rotate(3.5deg) scale(1.05);
+  }
+  100% {
+    transform: translateY(0) rotate(-3.5deg) scale(1);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0% {
+    opacity: 0.25;
+    transform: scale(0.75) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.25) rotate(25deg);
+  }
+}
+
+.victory-text {
+  font-size: 24px;
+  color: #2c3e50;
+  line-height: 1.6;
+  margin-bottom: 26px;
+  font-weight: 800;
+}
+
+.victory-replay-btn {
+  background: linear-gradient(135deg, #c0392b, #e74c3c);
+  color: #ffffff;
+  border: 2px solid #ffd54f;
+  font-size: 19px;
+  padding: 14px 42px;
+}
+
+/* Instructions Modal */
+.instruction-card {
+  max-width: 680px;
+  text-align: left;
+}
+
+.instruction-title {
+  text-align: center;
+  color: #c0392b;
+  font-size: 25px;
+  font-weight: 900;
+  margin-bottom: 16px;
+}
+
+.instruction-list {
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #2c3e50;
+  margin-bottom: 22px;
+}
+
+.instruction-list li {
+  margin-bottom: 12px;
+  padding-left: 28px;
+  position: relative;
+  font-weight: 700;
+}
+
+.instruction-list li::before {
+  content: "🎁";
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+.close-instruction-btn {
+  display: block;
+  margin: 0 auto;
+  background: #34495e;
+  color: #ffffff;
+  border: 2px solid #bdc3c7;
+}
+
+/* ================= RESPONSIVE ADJUSTMENTS ================= */
+@media (max-height: 750px) {
+  .gift-box-item {
+    width: clamp(80px, 7vw, 105px);
+    height: clamp(80px, 7vw, 105px);
+  }
+  .question-text {
+    font-size: 20px;
+  }
+  .modal-card {
+    padding: 24px 30px;
+  }
+}
+
+@media (max-width: 900px) {
+  .gift-box-item {
+    width: clamp(75px, 6.5vw, 95px);
+    height: clamp(75px, 6.5vw, 95px);
+  }
+}
