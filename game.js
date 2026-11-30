@@ -1,7 +1,7 @@
 /**
  * Christmas Warm-up Game - Logic Controller
- * 10 scattered gift boxes with numbered badges (1 - 10)
- * 5 Questions + 5 Direct Rewards from Teacher
+ * 5 scattered gift boxes in center area with custom names
+ * 3 Questions (boxes 1, 3, 5) + 2 Direct Rewards from Teacher (boxes 2, 4)
  * Fixed scattered positions (no re-shuffling after open). Opened boxes vanish permanently.
  */
 
@@ -21,50 +21,25 @@ const QUESTIONS = [
     id: 3,
     question: "Khi điện thoại hay máy tính của em báo đầy bộ nhớ vì chứa quá nhiều hình ảnh, tài liệu, ngoài việc xóa bớt dữ liệu, em sẽ để dữ liệu ở đâu để lúc cần em có thể mở xem dễ dàng ?",
     hint: "Tải dữ liệu lên các dịch vụ lưu trữ trên Internet (như Google Drive, iCloud, OneDrive...) để giải phóng bộ nhớ máy."
-  },
-  {
-    id: 4,
-    question: "Khi sao chép bài thuyết trình vào USB để mang lên lớp trình chiếu, em hoặc bạn bè từng gặp sự cố bất tiện nào?",
-    hint: "Quên mang USB ở nhà, USB bị đầy dung lượng, rơi mất USB, hoặc máy tính phòng thực hành không nhận cổng cắm / nhiễm virus làm mất tệp,..."
-  },
-  {
-    id: 5,
-    question: "Khi em chia sẻ tài liệu cho bạn qua công cụ lưu trữ trực tuyến, nếu em chỉ muốn bạn đọc nội dung mà không thể tự ý sửa hay xóa dữ liệu trong tệp của em, em nên chọn chế độ chia sẻ nào?",
-    hint: "Chọn chế độ Quyền chỉ xem (hoặc Người xem)."
   }
 ];
 
-// 10 Custom Transparent PNG Gift Box Models
+// 5 Custom Transparent PNG Gift Box Models
 const BOX_IMAGES = [
   'assets/new_box_1.png',
   'assets/new_box_2.png',
   'assets/new_box_3.png',
   'assets/new_box_4.png',
-  'assets/new_box_5.png',
-  'assets/new_box_6.png',
-  'assets/new_box_7.png',
-  'assets/new_box_8.png',
-  'assets/new_box_9.png',
-  'assets/new_box_10.png'
+  'assets/new_box_5.png'
 ];
 
-// 10 Fixed Scattered Positioning Coordinates (Safe buffer away from Santa at top-left and Tree on right)
+// 5 Fixed Scattered Positioning Coordinates (Distributed in center screen, safe from Santa and Tree)
 const SCATTERED_SLOTS = [
-  // Top tier (safely right of Santa)
-  { number: 1, left: 36, top: 20 },
-  { number: 2, left: 53, top: 16 },
-  { number: 3, left: 70, top: 22 },
-
-  // Middle tier (safely below Santa, spreading wide)
-  { number: 4, left: 14, top: 50 },
-  { number: 5, left: 32, top: 48 },
-  { number: 6, left: 51, top: 52 },
-  { number: 7, left: 69, top: 48 },
-
-  // Bottom tier (staggered in lower screen)
-  { number: 8, left: 22, top: 78 },
-  { number: 9, left: 42, top: 82 },
-  { number: 10, left: 62, top: 76 }
+  { number: 1, name: 'Cạp nông', left: 31, top: 32 },
+  { number: 2, name: 'Cạp nia', left: 60, top: 30 },
+  { number: 3, name: 'Cạp-py-ba-ra', left: 46, top: 51 },
+  { number: 4, name: 'Cạp luôn đề thi', left: 27, top: 70 },
+  { number: 5, name: 'Cạp đất', left: 63, top: 69 }
 ];
 
 class ChristmasGame {
@@ -82,14 +57,12 @@ class ChristmasGame {
     this.currentOpenedBoxUid = null;
 
     // Cố định các câu hỏi và phần thưởng theo đúng yêu cầu:
-    // 5 Hộp câu hỏi: 1, 2, 4, 7, 9
-    // 5 Hộp nhận thưởng trực tiếp từ giáo viên: 3, 5, 6, 8, 10
+    // 3 Hộp câu hỏi: 1, 3, 5
+    // 2 Hộp nhận thưởng trực tiếp từ giáo viên: 2, 4
     const questionBoxesMap = {
       1: QUESTIONS[0],
-      2: QUESTIONS[1],
-      4: QUESTIONS[2],
-      7: QUESTIONS[3],
-      9: QUESTIONS[4]
+      3: QUESTIONS[1],
+      5: QUESTIONS[2]
     };
 
     const rewardData = {
@@ -97,12 +70,13 @@ class ChristmasGame {
       description: 'Quá hay! Em được nhận một phần quà :)))'
     };
 
-    // Tạo 10 hộp quà với vị trí, hình ảnh và nội dung hoàn toàn cố định
+    // Tạo 5 hộp quà với vị trí, hình ảnh, tên gọi và nội dung hoàn toàn cố định
     this.boxes = SCATTERED_SLOTS.map((slot) => {
       const isQuestion = questionBoxesMap.hasOwnProperty(slot.number);
       return {
         uid: 'box-' + slot.number,
         number: slot.number,
+        name: slot.name,
         type: isQuestion ? 'question' : 'reward',
         data: isQuestion ? questionBoxesMap[slot.number] : rewardData,
         image: BOX_IMAGES[slot.number - 1] || BOX_IMAGES[0],
@@ -137,9 +111,9 @@ class ChristmasGame {
       boxEl.style.animationDelay = `${box.delay}s`;
 
       boxEl.innerHTML = `
-        <div class="box-number-badge">${box.number}</div>
+        <div class="box-number-badge">${box.name || box.number}</div>
         <div class="box-sparkles">✨</div>
-        <img src="${box.image}" class="box-image" alt="Hộp quà ${box.number}" />
+        <img src="${box.image}" class="box-image" alt="Hộp quà ${box.name || box.number}" />
       `;
 
       boxEl.addEventListener('click', () => {
@@ -292,9 +266,9 @@ class ChristmasGame {
     }
 
     // 3. CHECK VICTORY: Triple fail-safe check
-    // Trigger victory if this.boxes is empty OR all 10 boxes opened OR 0 unvanished boxes left in DOM
+    // Trigger victory if this.boxes is empty OR all 5 boxes opened OR 0 unvanished boxes left in DOM
     const remainingInDOM = document.querySelectorAll('.gift-box-item:not(.vanished)').length;
-    if (this.boxes.length === 0 || this.totalOpenedCount >= 10 || remainingInDOM === 0) {
+    if (this.boxes.length === 0 || this.totalOpenedCount >= 5 || remainingInDOM === 0) {
       setTimeout(() => {
         this.triggerVictory();
       }, 350);

@@ -205,20 +205,22 @@ body {
   transition: opacity 0.5s ease, transform 0.5s ease !important;
 }
 
-/* Number Badge on Each Gift Box */
+/* Name Badge on Each Gift Box */
 .box-number-badge {
   position: absolute;
-  top: -8px;
-  right: -4px;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
+  bottom: -16px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-width: 38px;
+  padding: 4px 12px;
+  border-radius: 999px;
   background: linear-gradient(135deg, #c0392b 0%, #e74c3c 60%, #ff7675 100%);
   border: 2.5px solid #ffeaa7;
   color: #ffffff;
   font-family: var(--font-game);
-  font-size: 20px;
+  font-size: 14px;
   font-weight: 900;
+  white-space: nowrap;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -229,7 +231,7 @@ body {
 }
 
 .gift-box-item:hover .box-number-badge {
-  transform: scale(1.15) rotate(-6deg);
+  transform: translateX(-50%) scale(1.12) rotate(-3deg);
   border-color: #ffd700;
   box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35), 0 0 14px rgba(255, 215, 0, 0.9);
 }
@@ -733,5 +735,9 @@ body {
   .gift-box-item {
     width: clamp(75px, 6.5vw, 95px);
     height: clamp(75px, 6.5vw, 95px);
+  }
+  .box-number-badge {
+    font-size: 12px;
+    padding: 3px 10px;
   }
 }

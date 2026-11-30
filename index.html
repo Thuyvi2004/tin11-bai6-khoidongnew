@@ -7,7 +7,7 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
   <title>Khởi Động Giáng Sinh</title>
-  <link rel="stylesheet" href="style.css?v=30">
+  <link rel="stylesheet" href="style.css?v=31">
 </head>
 <body>
 
@@ -104,7 +104,7 @@
       <div class="modal-badge-tag">HƯỚNG DẪN HOẠT ĐỘNG</div>
       <h2 class="instruction-title">THỂ LỆ KHỞI ĐỘNG HỘP QUÀ GIÁNG SINH 🎄</h2>
       <ul class="instruction-list">
-        <li><strong>Chọn hộp quà theo số (1 đến 10):</strong> 10 hộp quà được đánh số bắt mắt, rải rác đều trên màn hình, học sinh thoải mái chọn số hộp quà mình yêu thích.</li>
+        <li><strong>Chọn hộp quà yêu thích (5 hộp quà):</strong> 5 hộp quà mang tên gọi thú vị (Cạp nông, Cạp nia, Cạp-py-ba-ra, Cạp luôn đề thi, Cạp đất) rải rác giữa màn hình để học sinh thoải mái lựa chọn.</li>
         <li><strong>Bí mật bên trong:</strong> Gồm <strong>hộp câu hỏi</strong> khởi động và <strong>hộp nhận thưởng may mắn</strong> trực tiếp từ giáo viên.</li>
         <li><strong>Khi bốc trúng Hộp Nhận Thưởng:</strong> Học sinh được nhận ngay một phần quà bất kỳ từ giáo viên mà không cần trả lời câu hỏi!</li>
         <li><strong>Biến mất sau khi mở:</strong> Hộp quà sau khi bốc sẽ <strong>ngay lập tức biến mất</strong>, các hộp quà còn lại <strong>giữ nguyên vị trí</strong> cho đến cuối trò chơi.</li>
@@ -400,7 +400,7 @@
       if (settingsModal && settingsModal.classList.contains('active')) {
         settingsModal.classList.remove('active');
       }
-      if (confirm("Thầy/cô có muốn làm mới lại 10 hộp quà không?")) {
+      if (confirm("Thầy/cô có muốn làm mới lại 5 hộp quà không?")) {
         if (window.game && typeof window.game.resetGame === 'function') {
           window.game.resetGame();
         }
